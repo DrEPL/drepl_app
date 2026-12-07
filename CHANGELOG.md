@@ -5,6 +5,11 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 Le format est basé sur [Keep a Changelog 1.1.0](https://keepachangelog.com/fr/1.1.0/),
 et le projet suit le versioning [CalVer](https://calver.org/) au format `YYYY.M.PATCH`.
 
+## [2026.12.4] - 2026-12-07
+
+### Fixed
+- `pages/_document.tsx` codait `lang="fr"` en dur, donc toutes les pages `/en/...` s'annonçaient en français : contradiction directe avec les `hreflang="en"` du sitemap, et mauvaise langue déclarée aux lecteurs d'écran et aux moteurs. La locale active est désormais lue sur `__NEXT_DATA__`, qui porte `locale` et `defaultLocale` (`_document` n'a pas de contexte router), avec repli sur le FR. Vérifié sur le HTML prégénéré : `lang="fr"` côté FR, `lang="en"` côté EN.
+
 ## [2026.12.3] - 2026-12-07
 
 ### Changed
