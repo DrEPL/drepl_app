@@ -5,6 +5,33 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 Le format est basé sur [Keep a Changelog 1.1.0](https://keepachangelog.com/fr/1.1.0/),
 et le projet suit le versioning [CalVer](https://calver.org/) au format `YYYY.M.PATCH`.
 
+## [2026.12.1] - 2026-12-02
+
+### Added
+- Projet **Lafiya, assistant WhatsApp de prévention santé** (`lafiya-assistant-whatsapp-sante`, `display_order` 1) : agent conversationnel WhatsApp d'information et d'orientation sur le diabète et l'hypertension en zone UEMOA. Contenu FR/EN complet rédigé en STAR, 3 KPI (65/69 cas conformes, 0 urgence manquée, 1.6 s de durée médiane), pipeline en 6 étapes, stack technique en 6 catégories. Seul projet du portfolio à renseigner `developed_at` : ONG Askaan Santé, avec rôle et description.
+- Projet **BRVM·AI, plateforme multi-agents d'analyse financière** (`brvm-ai-plateforme-multi-agents`, `display_order` 2) : cadrage et levée de risque d'une plateforme SaaS d'analyse de la Bourse Régionale des Valeurs Mobilières. Contenu FR/EN en STAR, 3 KPI (1033/1033 lignes extraites, 17/47 lignes cohérentes sur la source écartée, 1.05 événement par seconde mesuré), pipeline en 5 étapes.
+- Projet **Détection d'oiseaux ravageurs du riz** (`detection-oiseaux-ravageurs-riz`, `display_order` 6) : classifieur MobileNetV2 orienté rappel pour la vallée du fleuve Sénégal. Contenu FR/EN en STAR, 3 KPI (rappel ≥ 90 %, 7.5 % de ravageurs dans le jeu, 15 ms par image), pipeline en 6 étapes, 2 captures d'exemple dans `public/projects/detection-oiseaux-ravageurs-riz/`.
+
+### Changed
+- Projet **Modèle de Traduction FR-Wolof** renommé **Plateforme de traduction FR ⇄ Wolof** et refondu : le contenu couvre désormais la nouvelle interface Next.js et l'API Flask en streaming SSE avec annulation réelle, en plus du fine-tuning LoRA. Contenu FR/EN réécrit en STAR, KPI et pipeline mis à jour, `github_url` corrigé vers `DrEPL/ml-translation-wo-fr` (l'ancienne URL pointait vers un dépôt inexistant).
+- `display_order` recalculé sur les 11 projets pour insérer Lafiya et BRVM·AI en tête.
+- Badge « Projet développé au » : le rôle est séparé du nom de la structure par une virgule et non plus par un tiret cadratin.
+
+## [2026.12.0] - 2026-12-02
+
+### Added
+- Route `/api/keepalive` : ping de maintien d'activite Supabase protege par `CRON_SECRET`. Elle fait un vrai SELECT sur `projects` (`count: 'exact', head: true`) et renvoie l'etat de la base (nombre de projets, latence, horodatage), ce qui en fait aussi un health check.
+- `vercel.json` avec le Vercel Schedule `supabase-keepalive` : appelle `/api/keepalive` 4 fois par jour (00h, 06h, 12h, 18h, fuseau `Africa/Brazzaville`) pour eviter la mise en pause automatique du projet Supabase apres 7 jours sans activite.
+- Helper `unwrap()` dans `lib/supabase.ts` : renvoie les donnees d'une requete Supabase ou leve une erreur explicite incluant le code Postgres et le contexte de l'appel.
+
+### Fixed
+- Les erreurs Supabase etaient ignorees dans les `getStaticProps` du home, du listing projets et des pages projet (`const { data } = await ...` puis repli sur `[]`). Une base injoignable produisait donc une page sans aucun projet, mise en cache par l'ISR, sans trace de la cause. Les erreurs sont desormais levees : l'ISR garde la derniere page valide et le motif apparait dans les logs runtime Vercel.
+- Page projet : seul le code `PGRST116` (aucune ligne renvoyee par `.single()`) declenche un 404. Avant, n'importe quelle panne de la base mettait un 404 definitif en cache sur une page projet existante.
+- `lib/supabase.ts` leve une erreur nommant la variable d'environnement absente, au lieu du `supabaseUrl is required` de supabase-js qui ne dit pas quel environnement est incomplet.
+
+### Changed
+- `getStaticPaths` des pages projet journalise l'erreur Supabase au lieu de l'avaler. `fallback: 'blocking'` continue de generer les pages a la demande, donc le build ne casse pas si la base est momentanement injoignable.
+
 ## [2026.5.1] - 2026-05-24
 
 ### Added

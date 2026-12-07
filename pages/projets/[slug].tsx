@@ -4,7 +4,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { GetStaticPaths, GetStaticProps } from 'next';
-import { supabase, rowToProjectBilingual, pickLocale } from '@/lib/supabase';
+import { supabase, rowToProjectBilingual, pickLocale, unwrap } from '@/lib/supabase';
 import type { Project } from '@/data/projects';
 import {
   ArrowLeft, ArrowUpRight, Code2, Github, LayoutGrid, Lock, X,
@@ -28,7 +28,13 @@ interface ProjectDetailProps {
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const { data } = await supabase.from('projects').select('slug');
+  // Base injoignable au build : on part sur zero chemin pre-rendu. `fallback:
+  // 'blocking'` genere chaque page a la premiere visite, donc rien n'est perdu
+  // et le build ne casse pas pour autant.
+  const { data, error } = await supabase.from('projects').select('slug');
+  if (error) {
+    console.error(`Supabase [getStaticPaths projets]: ${error.message} (code ${error.code ?? 'n/a'})`);
+  }
   return {
     paths: (data || []).map(p => ({ params: { slug: p.slug } })),
     fallback: 'blocking',
@@ -37,9 +43,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const getStaticProps: GetStaticProps<ProjectDetailProps> = async ({ params }) => {
   const slug = params?.slug as string;
-  const { data } = await supabase.from('projects').select('*').eq('slug', slug).single();
-  if (!data) return { notFound: true };
-  return { props: { bilingual: rowToProjectBilingual(data) }, revalidate: 60 };
+  const { data, error } = await supabase.from('projects').select('*').eq('slug', slug).single();
+  // PGRST116 = aucune ligne renvoyee par .single() : le slug n'existe pas, vrai 404.
+  // Toute autre erreur est une panne : on la leve pour que l'ISR garde la
+  // derniere page valide au lieu de mettre un 404 en cache.
+  if (error?.code === 'PGRST116') return { notFound: true };
+  const row = unwrap({ data, error }, `projet ${slug}`);
+  return { props: { bilingual: rowToProjectBilingual(row) }, revalidate: 60 };
 };
 
 // Shared scroll-triggered entrance animation
@@ -610,7 +620,7 @@ function HostBadge({
           <Image src={logo} alt={name} fill sizes="16px" className="object-contain" />
         </span>
       )}
-      <span>{label} {name}{role ? ` — ${role}` : ''}</span>
+      <span>{label} {name}{role ? `, ${role}` : ''}</span>
       {url && <ExternalLink size={12} className="opacity-60" />}
     </span>
   );
