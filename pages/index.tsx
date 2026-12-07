@@ -7,7 +7,7 @@ import { ArrowRight, BrainCircuit, Code, Database } from 'lucide-react';
 import ParticleCanvas from '@/components/ParticleCanvas';
 import HeroAvatar from '@/components/HeroAvatar';
 import type { GetStaticProps } from 'next';
-import { supabase, rowToProject } from '@/lib/supabase';
+import { supabase, rowToProject, unwrap } from '@/lib/supabase';
 import type { Project } from '@/data/projects';
 import { services } from '@/data/services';
 import { useT } from '@/lib/useTranslation';
@@ -70,14 +70,17 @@ interface HomeProps {
 }
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
-  const { data } = await supabase
-    .from('projects')
-    .select('*')
-    .order('display_order', { ascending: true })
-    .limit(3);
+  const rows = unwrap(
+    await supabase
+      .from('projects')
+      .select('*')
+      .order('display_order', { ascending: true })
+      .limit(3),
+    'home: projets a la une',
+  );
   return {
     props: {
-      projects: (data || []).map(p => rowToProject(p, locale)),
+      projects: rows.map(p => rowToProject(p, locale)),
     },
     revalidate: 60,
   };

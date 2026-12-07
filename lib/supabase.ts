@@ -1,9 +1,47 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient, type PostgrestError } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+// Fail fast en nommant la variable absente. Sans ce garde-fou, supabase-js leve
+// un simple "supabaseUrl is required" qui ne dit pas quel environnement est
+// incomplet (.env.local en local, Preview ou Production sur Vercel).
+if (!supabaseUrl || !supabaseAnonKey) {
+  const missing = [
+    !supabaseUrl && 'NEXT_PUBLIC_SUPABASE_URL',
+    !supabaseAnonKey && 'NEXT_PUBLIC_SUPABASE_ANON_KEY',
+  ].filter(Boolean).join(', ');
+  throw new Error(
+    `Supabase: variables d'environnement manquantes (${missing}). ` +
+    `En local, renseigne .env.local ; sur Vercel, verifie "vercel env ls" pour chaque environnement.`
+  );
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+/**
+ * Renvoie les donnees d'une requete Supabase, ou leve une erreur si elle a echoue.
+ *
+ * Les appelants se contentaient de `const { data } = await ...` puis d'un repli
+ * sur `[]` ou `notFound`. Resultat : toute panne (projet en pause, reseau, cle
+ * expiree) devenait une page vide mise en cache par l'ISR, ou un 404 definitif
+ * sur une page projet. En levant l'erreur, l'ISR continue de servir la derniere
+ * page valide et la cause apparait dans les logs runtime Vercel.
+ */
+export function unwrap<T>(
+  result: { data: T | null; error: PostgrestError | null },
+  context: string,
+): T {
+  if (result.error) {
+    throw new Error(
+      `Supabase [${context}]: ${result.error.message} (code ${result.error.code ?? 'n/a'})`
+    );
+  }
+  if (result.data === null) {
+    throw new Error(`Supabase [${context}]: aucune donnee et aucune erreur signalee.`);
+  }
+  return result.data;
+}
 
 // Lazy admin client: initialized only on first access so that client-side bundles
 // importing this module (e.g. for type/helper exports like `pickLocale`) don't crash

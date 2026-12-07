@@ -8,7 +8,7 @@ import {
   ArrowUpRight, BrainCircuit, Code, Database, Cpu,
   Sparkles, LayoutGrid, ChevronDown,
 } from 'lucide-react';
-import { supabase, rowToProject } from '@/lib/supabase';
+import { supabase, rowToProject, unwrap } from '@/lib/supabase';
 import type { Project } from '@/data/projects';
 import { CategoryBackdrop } from '@/components/CategoryBackdrop';
 import { useT } from '@/lib/useTranslation';
@@ -16,13 +16,16 @@ import { useT } from '@/lib/useTranslation';
 interface Props { projects: Project[] }
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
-  const { data } = await supabase
-    .from('projects')
-    .select('*')
-    .order('display_order', { ascending: true });
+  const rows = unwrap(
+    await supabase
+      .from('projects')
+      .select('*')
+      .order('display_order', { ascending: true }),
+    'listing projets',
+  );
 
   return {
-    props: { projects: (data || []).map(p => rowToProject(p, locale)) },
+    props: { projects: rows.map(p => rowToProject(p, locale)) },
     revalidate: 60,
   };
 };
