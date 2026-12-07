@@ -27,7 +27,10 @@ interface ProjectDetailProps {
   bilingual: { fr: Project; en: Project };
 }
 
-export const getStaticPaths: GetStaticPaths = async () => {
+// One entry per slug and per locale. Without an explicit `locale`, Next only
+// prerenders the default locale and every /en/projets/<slug> page is rendered on
+// first request instead, which slows down the first visit and the first crawl.
+export const getStaticPaths: GetStaticPaths = async ({ locales, defaultLocale }) => {
   // Base injoignable au build : on part sur zero chemin pre-rendu. `fallback:
   // 'blocking'` genere chaque page a la premiere visite, donc rien n'est perdu
   // et le build ne casse pas pour autant.
@@ -35,8 +38,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
   if (error) {
     console.error(`Supabase [getStaticPaths projets]: ${error.message} (code ${error.code ?? 'n/a'})`);
   }
+  const activeLocales = locales ?? [defaultLocale ?? 'fr'];
   return {
-    paths: (data || []).map(p => ({ params: { slug: p.slug } })),
+    paths: (data || []).flatMap(p =>
+      activeLocales.map(locale => ({ params: { slug: p.slug }, locale }))
+    ),
     fallback: 'blocking',
   };
 };

@@ -5,6 +5,11 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 Le format est basé sur [Keep a Changelog 1.1.0](https://keepachangelog.com/fr/1.1.0/),
 et le projet suit le versioning [CalVer](https://calver.org/) au format `YYYY.M.PATCH`.
 
+## [2026.12.3] - 2026-12-07
+
+### Changed
+- `getStaticPaths` des pages projet renvoie une entrée par slug et par locale. Sans `locale` explicite, Next ne prégénérait que les 11 pages FR et les `/en/projets/<slug>` étaient rendues à la première requête via `fallback: 'blocking'` : premier affichage et premier passage de crawler ralentis, alors que le sitemap vient tout juste de déclarer ces URL. Le build produit désormais les 22 pages projet, FR et EN. `fallback: 'blocking'` est conservé pour les projets ajoutés en base après le build.
+
 ## [2026.12.2] - 2026-12-07
 
 ### Added
