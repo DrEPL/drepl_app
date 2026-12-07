@@ -1,80 +1,291 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://drepl.cg/</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/" />
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://drepl.cg/about</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/about" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/about" />
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://drepl.cg/services</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/services" />
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://drepl.cg/portfolio</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <loc>https://drepl.cg/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/services" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/projets</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/projets</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets" />
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://drepl.cg/contact</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/contact" />
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drepl.cg/portfolio/detection-violences-domestiques</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <loc>https://drepl.cg/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/contact" />
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drepl.cg/portfolio/systeme-rag-documents</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <loc>https://drepl.cg/projets/lafiya-assistant-whatsapp-sante</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/lafiya-assistant-whatsapp-sante" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/lafiya-assistant-whatsapp-sante" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/lafiya-assistant-whatsapp-sante" />
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drepl.cg/portfolio/modele-traduction-fr-wo</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <loc>https://drepl.cg/en/projets/lafiya-assistant-whatsapp-sante</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/lafiya-assistant-whatsapp-sante" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/lafiya-assistant-whatsapp-sante" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/lafiya-assistant-whatsapp-sante" />
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drepl.cg/portfolio/datanexus-hub</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <loc>https://drepl.cg/projets/brvm-ai-plateforme-multi-agents</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/brvm-ai-plateforme-multi-agents" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/brvm-ai-plateforme-multi-agents" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/brvm-ai-plateforme-multi-agents" />
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drepl.cg/portfolio/detection-intrusion-reseaux</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <loc>https://drepl.cg/en/projets/brvm-ai-plateforme-multi-agents</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/brvm-ai-plateforme-multi-agents" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/brvm-ai-plateforme-multi-agents" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/brvm-ai-plateforme-multi-agents" />
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drepl.cg/portfolio/systeme-iot-ia-embarquee</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <loc>https://drepl.cg/projets/detection-violences-domestiques</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/detection-violences-domestiques" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/detection-violences-domestiques" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/detection-violences-domestiques" />
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drepl.cg/portfolio/wapitaxi-yangoyo</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <loc>https://drepl.cg/en/projets/detection-violences-domestiques</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/detection-violences-domestiques" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/detection-violences-domestiques" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/detection-violences-domestiques" />
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://drepl.cg/portfolio/syspace-dsi</loc>
-    <lastmod>2026-12-02T11:40:56.019Z</lastmod>
+    <loc>https://drepl.cg/projets/systeme-rag-documents</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/systeme-rag-documents" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/systeme-rag-documents" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/systeme-rag-documents" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/projets/systeme-rag-documents</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/systeme-rag-documents" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/systeme-rag-documents" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/systeme-rag-documents" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/projets/modele-traduction-fr-wo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/modele-traduction-fr-wo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/modele-traduction-fr-wo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/modele-traduction-fr-wo" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/projets/modele-traduction-fr-wo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/modele-traduction-fr-wo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/modele-traduction-fr-wo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/modele-traduction-fr-wo" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/projets/detection-oiseaux-ravageurs-riz</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/detection-oiseaux-ravageurs-riz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/detection-oiseaux-ravageurs-riz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/detection-oiseaux-ravageurs-riz" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/projets/detection-oiseaux-ravageurs-riz</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/detection-oiseaux-ravageurs-riz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/detection-oiseaux-ravageurs-riz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/detection-oiseaux-ravageurs-riz" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/projets/datanexus-hub</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/datanexus-hub" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/datanexus-hub" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/datanexus-hub" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/projets/datanexus-hub</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/datanexus-hub" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/datanexus-hub" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/datanexus-hub" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/projets/detection-intrusion-reseaux</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/detection-intrusion-reseaux" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/detection-intrusion-reseaux" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/detection-intrusion-reseaux" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/projets/detection-intrusion-reseaux</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/detection-intrusion-reseaux" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/detection-intrusion-reseaux" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/detection-intrusion-reseaux" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/projets/systeme-iot-ia-embarquee</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/systeme-iot-ia-embarquee" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/systeme-iot-ia-embarquee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/systeme-iot-ia-embarquee" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/projets/systeme-iot-ia-embarquee</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/systeme-iot-ia-embarquee" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/systeme-iot-ia-embarquee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/systeme-iot-ia-embarquee" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/projets/wapitaxi-yangoyo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/wapitaxi-yangoyo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/wapitaxi-yangoyo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/wapitaxi-yangoyo" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/projets/wapitaxi-yangoyo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/wapitaxi-yangoyo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/wapitaxi-yangoyo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/wapitaxi-yangoyo" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/projets/syspace-dsi</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/syspace-dsi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/syspace-dsi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/syspace-dsi" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://drepl.cg/en/projets/syspace-dsi</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://drepl.cg/projets/syspace-dsi" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://drepl.cg/en/projets/syspace-dsi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://drepl.cg/projets/syspace-dsi" />
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -5,6 +5,20 @@ Tous les changements notables de ce projet sont documentés dans ce fichier.
 Le format est basé sur [Keep a Changelog 1.1.0](https://keepachangelog.com/fr/1.1.0/),
 et le projet suit le versioning [CalVer](https://calver.org/) au format `YYYY.M.PATCH`.
 
+## [2026.12.2] - 2026-12-07
+
+### Added
+- Variantes de locale dans le sitemap : chaque page est listée en FR (`/...`) et en EN (`/en/...`) comme deux URL distinctes, chacune portant les balises `xhtml:link rel="alternate" hreflang` vers les deux variantes plus `x-default` sur le FR. Choix retenu parce que Google attend une entrée `<url>` par version linguistique, reliées entre elles par hreflang : ne lister qu'une variante laisse l'autre hors index, et ne poser que les alternates sans lister les URL anglaises ne les fait pas découvrir. Total : 32 URL (5 pages statiques et 11 projets, sur 2 locales).
+- Résilience du script de sitemap au build : si la base est injoignable (panne réseau, variables d'environnement absentes, réponse HTTP non 200, aucun projet renvoyé, délai de 10 s dépassé), le script journalise la cause, conserve `public/sitemap.xml` tel quel plutôt que de l'écraser avec une version amputée de ses pages projet, et sort en code 0 pour ne pas casser le build. Même logique de résilience que le helper `unwrap()` de `lib/supabase.ts`, à ceci près qu'ici le script ne lève pas.
+- `Disallow: /admin/` dans `robots.txt` : le panel admin n'a pas à être exploré par les robots.
+
+### Changed
+- `lastmod` des pages projet repris de la colonne `updated_at` de la base, et horodatage réduit au jour (`YYYY-MM-DD`) au lieu de l'instant ISO du build. Le sitemap ne change donc plus à chaque build sans raison : une URL projet ne bouge qu'à la modification du projet, et les routes statiques au plus une fois par jour.
+
+### Fixed
+- `scripts/generate-sitemap.js` ne voyait plus aucun projet. Sa fonction `loadProjects()` lisait les slugs en parsant `data/projects.ts` avec une expression régulière, alors que ce fichier ne contient plus la liste des projets depuis la migration vers Supabase : le parsing ne trouvait rien et retombait silencieusement sur un tableau vide. Les slugs sont désormais lus sur l'API REST Supabase avec `fetch`, sans dépendance supplémentaire, et le script charge lui-même `.env.local` puisqu'il tourne en CommonJS hors du bundle Next.
+- Les pages projet étaient listées sous `/portfolio/<slug>`, une route qui n'existe pas depuis le refactor `portfolio` vers `projets`. Elles pointent maintenant vers `/projets/<slug>`, et la route statique `/portfolio` est remplacée par `/projets`. Le sitemap référençait donc 5 URL dont une morte et aucune page projet, là où il en contient maintenant 32 ; les 11 pages projet étaient inindexables.
+
 ## [2026.12.1] - 2026-12-02
 
 ### Added
